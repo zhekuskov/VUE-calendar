@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    padding: 50px;
+}
+
+.calendar {
+    display: inline-block;
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-lang {
+    margin-bottom: 30px;
+}
+
+.calendar-lang button {
+    background: #999999;
+    border: none;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.calendar-lang button:hover {
+    background: #777777;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.calendar-header button {
+    background: #999999;
+    border: none;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background: #777777;
+}
+
+.calendar-title {
+    font-weight: bold;
+}
+
+.calendar-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.calendar-table th {
+    color: #777;
+    padding-bottom: 5px;
+}
+
+.calendar-table td {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.calendar-table td:hover {
+    background: #eeeeee;
+}
+
+.calendar-table td.today {
+    background: #999999;
+    color: #000000;
+    font-weight: bold;
+}
+
+.calendar-table td.selected {
+    background: #999999;
+    color: #fff;
+    font-weight: bold;
+}
+
+.calendar-table td.empty span {
+    visibility: hidden;
+}

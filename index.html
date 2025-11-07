@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Календарик</title>
+    <link rel='stylesheet' type='text/css' href='./style.css' />
+    <link rel="icon" type="image/svg" href="./logo.svg" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="./calendar.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div id="app">
+        <calendar-widget initial-date="2025-05-12" @day-click="onDayClick">
+        </calendar-widget>
+
+        <p v-if="selectedDate">{{ selectedDate }}</p>
+    </div>
+
+    <script type="text/x-template" id="calendar-template">
+    <div class="calendar">
+      <div class="calendar-lang">
+        <button @click="toggleLang">{{ currentLang }}</button>
+      </div>
+      <div class="calendar-header">
+        <!-- TODO сделать навигацию с клавиатуры --->
+        <button @click="prevMonth"> &#9668; </button>
+        <div class="calendar-title">{{ currentMonthName }} {{ currentYear }}</div>
+        <button @click="nextMonth"> &#9658; </button>
+      </div>
+
+      <table class="calendar-table">
+        <thead>
+          <tr>
+            <th v-for="dayLabel in currentWeekDays" :key="dayLabel">{{ dayLabel }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(week, wi) in weeks" :key="wi">
+            <td v-for="(day, di) in week" :key="di" @click="onDayClick(day)" :class="dayCellClass(day)">
+              <span v-if="day">{{ day.getDate() }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </script>
+</body>
+
+</html>
